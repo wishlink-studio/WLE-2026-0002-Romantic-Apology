@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(circle at 20% 10%, #2d0b1e 0%, #130512 48%, #070209 100%);
+  color: #fff1f4;
+  font-family: var(--font-myanmar), var(--font-sans), system-ui, sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+.font-myanmar {
+  font-family: var(--font-myanmar), var(--font-sans), sans-serif;
+  line-height: 1.85;
+}
+
+.text-romantic-gold {
+  background: linear-gradient(115deg, #fff5f7 0%, #fecdd3 26%, #fb7185 50%, #fde68a 76%, #ffffff 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerFlow 5.5s linear infinite;
+}
+
+@keyframes shimmerFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.rose-glass {
+  background: linear-gradient(155deg, rgba(46, 12, 31, 0.78), rgba(18, 5, 16, 0.9));
+  border: 1px solid rgba(253, 164, 175, 0.26);
+  box-shadow:
+    0 24px 64px -22px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(255, 228, 230, 0.16);
+  backdrop-filter: blur(22px);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.16); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  70% { transform: scale(1); }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.9s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 11s linear infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  100% { transform: translateX(240%) skewX(-22deg); }
+}
+
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 228, 234, 0.13), transparent);
+  animation: shimmerSweep 5.5s ease-in-out infinite;
+}
+
+/* 3D Flip Card Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
